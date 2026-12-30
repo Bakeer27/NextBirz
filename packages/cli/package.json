@@ -21,7 +21,7 @@
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "dependencies": {
-    "@clack/prompts": "^0.10.0",
+    "@clack/prompts": "^1.9.0",
     "@nextbirz/architecture": "workspace:*",
     "@nextbirz/compatibility": "workspace:*",
     "@nextbirz/config": "workspace:*",
