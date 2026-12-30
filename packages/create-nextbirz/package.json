@@ -1,0 +1,24 @@
+{
+  "name": "create-nextbirz",
+  "version": "1.0.0",
+  "description": "Scaffold a configurable, production-ready Next.js project with NextBirz",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "create-nextbirz": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "nextbirz": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0"
+  }
+}

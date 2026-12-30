@@ -1,0 +1,37 @@
+{
+  "name": "nextbirz",
+  "version": "1.0.0",
+  "description": "NextBirz — Configurable Next.js Project Architecture & Scaffolding CLI",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "nextbirz": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts src/bin.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.10.0",
+    "@nextbirz/architecture": "workspace:*",
+    "@nextbirz/compatibility": "workspace:*",
+    "@nextbirz/config": "workspace:*",
+    "@nextbirz/core": "workspace:*",
+    "@nextbirz/generators": "workspace:*",
+    "commander": "^13.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0"
+  }
+}

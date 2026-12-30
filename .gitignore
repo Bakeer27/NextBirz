@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.turbo/
+.next/
+coverage/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+tmp/
+.tmp-verify/
