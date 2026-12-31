@@ -44,7 +44,7 @@
     "@nextbirz/config": "workspace:*",
     "@nextbirz/core": "workspace:*",
     "@nextbirz/generators": "workspace:*",
-    "commander": "^13.1.0",
+    "commander": "^15.1.0",
     "picocolors": "^1.1.1"
   },
   "devDependencies": {

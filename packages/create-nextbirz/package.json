@@ -34,7 +34,7 @@
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "dependencies": {
-    "commander": "^13.1.0",
+    "commander": "^15.1.0",
     "nextbirz": "workspace:*"
   },
   "devDependencies": {
