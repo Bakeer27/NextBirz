@@ -24,6 +24,7 @@ import type {
   ValidationLibrary,
 } from "@nextbirz/config";
 import { DocsThemeToggle } from "../theme-toggle";
+import { StudioSelect } from "./studio-select";
 import styles from "./studio.module.css";
 
 interface PreviewFile {
@@ -409,24 +410,22 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
                 />
               </label>
 
-              <label className={styles.field}>
-                <span className={styles.label}>Package Manager</span>
-                <select
-                  className={styles.select}
-                  value={config.project.packageManager}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      project: { ...c.project, packageManager: e.target.value as PackageManager },
-                    }))
-                  }
-                >
-                  <option value="pnpm">pnpm</option>
-                  <option value="npm">npm</option>
-                  <option value="yarn">yarn</option>
-                  <option value="bun">bun</option>
-                </select>
-              </label>
+              <StudioSelect<PackageManager>
+                label="Package Manager"
+                value={config.project.packageManager}
+                options={[
+                  { value: "pnpm", label: "pnpm", hint: "Fast & disk-efficient" },
+                  { value: "npm", label: "npm", hint: "Default Node.js" },
+                  { value: "yarn", label: "yarn" },
+                  { value: "bun", label: "bun", hint: "All-in-one runtime" },
+                ]}
+                onChange={(packageManager) =>
+                  setConfig((c) => ({
+                    ...c,
+                    project: { ...c.project, packageManager },
+                  }))
+                }
+              />
 
               <label className={`${styles.field} ${styles.fieldFull}`}>
                 <span className={styles.label}>Description</span>
@@ -442,39 +441,35 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
                 />
               </label>
 
-              <label className={styles.field}>
-                <span className={styles.label}>Language</span>
-                <select
-                  className={styles.select}
-                  value={config.project.language}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      project: { ...c.project, language: e.target.value as Language },
-                    }))
-                  }
-                >
-                  <option value="typescript">TypeScript (Strict)</option>
-                  <option value="javascript">JavaScript</option>
-                </select>
-              </label>
+              <StudioSelect<Language>
+                label="Language"
+                value={config.project.language}
+                options={[
+                  { value: "typescript", label: "TypeScript", hint: "Strict mode" },
+                  { value: "javascript", label: "JavaScript" },
+                ]}
+                onChange={(language) =>
+                  setConfig((c) => ({
+                    ...c,
+                    project: { ...c.project, language },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>Next.js Release</span>
-                <select
-                  className={styles.select}
-                  value={config.project.nextVersion}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      project: { ...c.project, nextVersion: e.target.value as NextVersion },
-                    }))
-                  }
-                >
-                  <option value="16">Next.js 16 (16.5.3 · proxy.ts)</option>
-                  <option value="15">Next.js 15 (15.5.31 · middleware.ts)</option>
-                </select>
-              </label>
+              <StudioSelect<NextVersion>
+                label="Next.js Release"
+                value={config.project.nextVersion}
+                options={[
+                  { value: "16", label: "Next.js 16", hint: "16.5.3 · proxy.ts" },
+                  { value: "15", label: "Next.js 15", hint: "15.5.31 · middleware.ts" },
+                ]}
+                onChange={(nextVersion) =>
+                  setConfig((c) => ({
+                    ...c,
+                    project: { ...c.project, nextVersion },
+                  }))
+                }
+              />
 
               <label className={styles.field}>
                 <span className={styles.label}>Import Alias</span>
@@ -571,73 +566,80 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
               <span className={styles.cardSubtitle}>Validated live by compatibility engine</span>
             </div>
             <div className={styles.formGrid}>
-              <label className={styles.field}>
-                <span className={styles.label}>Database</span>
-                <select
-                  className={styles.select}
-                  value={config.database.provider}
-                  onChange={(e) => {
-                    const provider = e.target.value as DatabaseProvider;
-                    setConfig((c) => ({
-                      ...c,
-                      database: {
-                        provider,
-                        orm: provider === "none" ? "none" : c.database.orm === "none" ? "prisma" : c.database.orm,
-                      },
-                    }));
-                  }}
-                >
-                  <option value="none">No Database</option>
-                  <option value="postgresql">PostgreSQL</option>
-                  <option value="mysql">MySQL</option>
-                  <option value="mariadb">MariaDB</option>
-                  <option value="sqlite">SQLite</option>
-                  <option value="mongodb">MongoDB</option>
-                  <option value="mssql">Microsoft SQL Server</option>
-                </select>
-              </label>
+              <StudioSelect<DatabaseProvider>
+                label="Database"
+                value={config.database.provider}
+                options={[
+                  { value: "none", label: "No Database" },
+                  { value: "postgresql", label: "PostgreSQL", hint: "Relational SQL" },
+                  { value: "mysql", label: "MySQL", hint: "Relational SQL" },
+                  { value: "mariadb", label: "MariaDB", hint: "Relational SQL" },
+                  { value: "sqlite", label: "SQLite", hint: "Embedded local SQL" },
+                  { value: "mongodb", label: "MongoDB", hint: "Document NoSQL" },
+                  { value: "mssql", label: "Microsoft SQL Server", hint: "Enterprise SQL" },
+                ]}
+                onChange={(provider) =>
+                  setConfig((c) => ({
+                    ...c,
+                    database: {
+                      provider,
+                      orm:
+                        provider === "none"
+                          ? "none"
+                          : c.database.orm === "none"
+                            ? "prisma"
+                            : c.database.orm,
+                    },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>ORM / Driver</span>
-                <select
-                  className={styles.select}
-                  value={config.database.orm}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      database: { ...c.database, orm: e.target.value as OrmProvider },
-                    }))
-                  }
-                >
-                  <option value="none">None</option>
-                  <option value="prisma">Prisma ORM (v7)</option>
-                  <option value="drizzle">Drizzle ORM</option>
-                  <option value="typeorm">TypeORM</option>
-                  <option value="mongoose">Mongoose (MongoDB)</option>
-                  <option value="native">Native Driver</option>
-                </select>
-              </label>
+              <StudioSelect<OrmProvider>
+                label="ORM / Driver"
+                value={config.database.orm}
+                options={[
+                  { value: "none", label: "None" },
+                  { value: "prisma", label: "Prisma ORM", hint: "v7 · prisma.config.ts" },
+                  { value: "drizzle", label: "Drizzle ORM", hint: "Type-safe SQL" },
+                  { value: "typeorm", label: "TypeORM", hint: "Data Mapper / Active Record" },
+                  { value: "mongoose", label: "Mongoose", hint: "MongoDB ODM" },
+                  { value: "native", label: "Native Driver", hint: "Direct client" },
+                ]}
+                onChange={(orm) =>
+                  setConfig((c) => ({
+                    ...c,
+                    database: { ...c.database, orm },
+                  }))
+                }
+              />
 
-              <label className={`${styles.field} ${styles.fieldFull}`}>
-                <span className={styles.label}>Authentication Provider</span>
-                <select
-                  className={styles.select}
-                  value={config.authentication.provider}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      authentication: { provider: e.target.value as AuthProvider },
-                    }))
-                  }
-                >
-                  <option value="none">No Authentication</option>
-                  <option value="better-auth">Better Auth (Database-backed + Rate Limited)</option>
-                  <option value="authjs">Auth.js / NextAuth v5</option>
-                  <option value="clerk">Clerk</option>
-                  <option value="supabase-auth">Supabase Auth (SSR)</option>
-                  <option value="custom">Custom JWT HTTP-Only Sessions</option>
-                </select>
-              </label>
+              <StudioSelect<AuthProvider>
+                label="Authentication Provider"
+                value={config.authentication.provider}
+                fullWidth
+                options={[
+                  { value: "none", label: "No Authentication" },
+                  {
+                    value: "better-auth",
+                    label: "Better Auth",
+                    hint: "Database-backed · Rate limited",
+                  },
+                  { value: "authjs", label: "Auth.js / NextAuth v5", hint: "OAuth & sessions" },
+                  { value: "clerk", label: "Clerk", hint: "Managed UI & organizations" },
+                  { value: "supabase-auth", label: "Supabase Auth", hint: "SSR cookie sessions" },
+                  {
+                    value: "custom",
+                    label: "Custom JWT Sessions",
+                    hint: "HTTP-only signed cookies",
+                  },
+                ]}
+                onChange={(provider) =>
+                  setConfig((c) => ({
+                    ...c,
+                    authentication: { provider },
+                  }))
+                }
+              />
             </div>
           </section>
 
@@ -647,85 +649,77 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
               <h2 className={styles.cardTitle}>4. Styling, UI &amp; State Management</h2>
             </div>
             <div className={styles.formGrid}>
-              <label className={styles.field}>
-                <span className={styles.label}>Styling Framework</span>
-                <select
-                  className={styles.select}
-                  value={config.styling.framework}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      styling: { ...c.styling, framework: e.target.value as StylingFramework },
-                    }))
-                  }
-                >
-                  <option value="tailwind">Tailwind CSS v4</option>
-                  <option value="css-modules">CSS Modules</option>
-                  <option value="sass">Sass / SCSS</option>
-                  <option value="styled-components">Styled Components</option>
-                  <option value="emotion">Emotion</option>
-                  <option value="vanilla-extract">Vanilla Extract</option>
-                </select>
-              </label>
+              <StudioSelect<StylingFramework>
+                label="Styling Framework"
+                value={config.styling.framework}
+                options={[
+                  { value: "tailwind", label: "Tailwind CSS v4", hint: "@tailwindcss/postcss" },
+                  { value: "css-modules", label: "CSS Modules", hint: "Scoped native CSS" },
+                  { value: "sass", label: "Sass / SCSS" },
+                  { value: "styled-components", label: "Styled Components", hint: "CSS-in-JS" },
+                  { value: "emotion", label: "Emotion", hint: "CSS-in-JS" },
+                  { value: "vanilla-extract", label: "Vanilla Extract", hint: "Zero-runtime TS CSS" },
+                ]}
+                onChange={(framework) =>
+                  setConfig((c) => ({
+                    ...c,
+                    styling: { ...c.styling, framework },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>UI Component Library</span>
-                <select
-                  className={styles.select}
-                  value={config.styling.componentLibrary}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      styling: { ...c.styling, componentLibrary: e.target.value as ComponentLibrary },
-                    }))
-                  }
-                >
-                  <option value="none">None</option>
-                  <option value="shadcn">shadcn/ui (Tailwind v4)</option>
-                  <option value="radix">Radix UI Themes</option>
-                  <option value="mantine">Mantine</option>
-                  <option value="mui">Material UI (MUI)</option>
-                  <option value="chakra">Chakra UI</option>
-                </select>
-              </label>
+              <StudioSelect<ComponentLibrary>
+                label="UI Component Library"
+                value={config.styling.componentLibrary}
+                options={[
+                  { value: "none", label: "None" },
+                  { value: "shadcn", label: "shadcn/ui", hint: "Tailwind v4 + Radix" },
+                  { value: "radix", label: "Radix UI Themes", hint: "Accessible primitives" },
+                  { value: "mantine", label: "Mantine", hint: "Full React UI suite" },
+                  { value: "mui", label: "Material UI (MUI)", hint: "Material Design" },
+                  { value: "chakra", label: "Chakra UI", hint: "Composable primitives" },
+                ]}
+                onChange={(componentLibrary) =>
+                  setConfig((c) => ({
+                    ...c,
+                    styling: { ...c.styling, componentLibrary },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>Client State</span>
-                <select
-                  className={styles.select}
-                  value={config.stateManagement.client}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      stateManagement: { ...c.stateManagement, client: e.target.value as ClientState },
-                    }))
-                  }
-                >
-                  <option value="none">None</option>
-                  <option value="zustand">Zustand</option>
-                  <option value="redux-toolkit">Redux Toolkit</option>
-                  <option value="jotai">Jotai</option>
-                  <option value="react-context">React Context</option>
-                </select>
-              </label>
+              <StudioSelect<ClientState>
+                label="Client State"
+                value={config.stateManagement.client}
+                options={[
+                  { value: "none", label: "None" },
+                  { value: "zustand", label: "Zustand", hint: "Minimal store" },
+                  { value: "redux-toolkit", label: "Redux Toolkit", hint: "Structured slices" },
+                  { value: "jotai", label: "Jotai", hint: "Atomic state" },
+                  { value: "react-context", label: "React Context", hint: "Built-in provider" },
+                ]}
+                onChange={(client) =>
+                  setConfig((c) => ({
+                    ...c,
+                    stateManagement: { ...c.stateManagement, client },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>Server State</span>
-                <select
-                  className={styles.select}
-                  value={config.stateManagement.server}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      stateManagement: { ...c.stateManagement, server: e.target.value as ServerState },
-                    }))
-                  }
-                >
-                  <option value="none">None</option>
-                  <option value="tanstack-query">TanStack Query</option>
-                  <option value="swr">SWR</option>
-                </select>
-              </label>
+              <StudioSelect<ServerState>
+                label="Server State"
+                value={config.stateManagement.server}
+                options={[
+                  { value: "none", label: "None" },
+                  { value: "tanstack-query", label: "TanStack Query", hint: "Caching & mutations" },
+                  { value: "swr", label: "SWR", hint: "Lightweight revalidation" },
+                ]}
+                onChange={(server) =>
+                  setConfig((c) => ({
+                    ...c,
+                    stateManagement: { ...c.stateManagement, server },
+                  }))
+                }
+              />
             </div>
           </section>
 
@@ -735,42 +729,38 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
               <h2 className={styles.cardTitle}>5. Forms, API, Testing &amp; DevTools</h2>
             </div>
             <div className={styles.formGrid}>
-              <label className={styles.field}>
-                <span className={styles.label}>Form Handling</span>
-                <select
-                  className={styles.select}
-                  value={config.forms.library}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      forms: { ...c.forms, library: e.target.value as FormLibrary },
-                    }))
-                  }
-                >
-                  <option value="native">Native React Forms</option>
-                  <option value="react-hook-form">React Hook Form</option>
-                  <option value="tanstack-form">TanStack Form</option>
-                </select>
-              </label>
+              <StudioSelect<FormLibrary>
+                label="Form Handling"
+                value={config.forms.library}
+                options={[
+                  { value: "native", label: "Native React Forms", hint: "Zero dependency" },
+                  { value: "react-hook-form", label: "React Hook Form", hint: "Performant hooks" },
+                  { value: "tanstack-form", label: "TanStack Form", hint: "Type-safe headless" },
+                ]}
+                onChange={(library) =>
+                  setConfig((c) => ({
+                    ...c,
+                    forms: { ...c.forms, library },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>Validation Library</span>
-                <select
-                  className={styles.select}
-                  value={config.forms.validation}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      forms: { ...c.forms, validation: e.target.value as ValidationLibrary },
-                    }))
-                  }
-                >
-                  <option value="zod">Zod</option>
-                  <option value="valibot">Valibot</option>
-                  <option value="yup">Yup</option>
-                  <option value="none">None</option>
-                </select>
-              </label>
+              <StudioSelect<ValidationLibrary>
+                label="Validation Library"
+                value={config.forms.validation}
+                options={[
+                  { value: "zod", label: "Zod", hint: "TypeScript-first schemas" },
+                  { value: "valibot", label: "Valibot", hint: "Modular & tiny" },
+                  { value: "yup", label: "Yup", hint: "Object schema builder" },
+                  { value: "none", label: "None" },
+                ]}
+                onChange={(validation) =>
+                  setConfig((c) => ({
+                    ...c,
+                    forms: { ...c.forms, validation },
+                  }))
+                }
+              />
 
               <div className={`${styles.field} ${styles.fieldFull}`}>
                 <span className={styles.label}>API Paradigms</span>
@@ -801,77 +791,69 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
                 </div>
               </div>
 
-              <label className={styles.field}>
-                <span className={styles.label}>HTTP Client</span>
-                <select
-                  className={styles.select}
-                  value={config.api.client}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      api: { ...c.api, client: e.target.value as ApiClient },
-                    }))
-                  }
-                >
-                  <option value="fetch">Native Fetch (Typed)</option>
-                  <option value="axios">Axios</option>
-                  <option value="none">None</option>
-                </select>
-              </label>
+              <StudioSelect<ApiClient>
+                label="HTTP Client"
+                value={config.api.client}
+                options={[
+                  { value: "fetch", label: "Native Fetch", hint: "Typed wrapper" },
+                  { value: "axios", label: "Axios", hint: "Interceptors & retries" },
+                  { value: "none", label: "None" },
+                ]}
+                onChange={(client) =>
+                  setConfig((c) => ({
+                    ...c,
+                    api: { ...c.api, client },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>Logger</span>
-                <select
-                  className={styles.select}
-                  value={config.logging.logger}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      logging: { ...c.logging, logger: e.target.value as LoggerProvider },
-                    }))
-                  }
-                >
-                  <option value="console">Console</option>
-                  <option value="pino">Pino</option>
-                  <option value="winston">Winston</option>
-                </select>
-              </label>
+              <StudioSelect<LoggerProvider>
+                label="Logger"
+                value={config.logging.logger}
+                options={[
+                  { value: "console", label: "Console", hint: "Built-in structured" },
+                  { value: "pino", label: "Pino", hint: "Low-overhead JSON" },
+                  { value: "winston", label: "Winston", hint: "Multi-transport" },
+                ]}
+                onChange={(logger) =>
+                  setConfig((c) => ({
+                    ...c,
+                    logging: { ...c.logging, logger },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>Unit Testing</span>
-                <select
-                  className={styles.select}
-                  value={config.testing.unit}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      testing: { ...c.testing, unit: e.target.value as UnitTestFramework },
-                    }))
-                  }
-                >
-                  <option value="vitest">Vitest</option>
-                  <option value="jest">Jest</option>
-                  <option value="none">None</option>
-                </select>
-              </label>
+              <StudioSelect<UnitTestFramework>
+                label="Unit Testing"
+                value={config.testing.unit}
+                options={[
+                  { value: "vitest", label: "Vitest", hint: "Fast ESM runner" },
+                  { value: "jest", label: "Jest", hint: "Classic test suite" },
+                  { value: "none", label: "None" },
+                ]}
+                onChange={(unit) =>
+                  setConfig((c) => ({
+                    ...c,
+                    testing: { ...c.testing, unit },
+                  }))
+                }
+              />
 
-              <label className={styles.field}>
-                <span className={styles.label}>E2E Testing</span>
-                <select
-                  className={styles.select}
-                  value={config.testing.e2e}
-                  onChange={(e) =>
-                    setConfig((c) => ({
-                      ...c,
-                      testing: { ...c.testing, e2e: e.target.value as E2ETestFramework },
-                    }))
-                  }
-                >
-                  <option value="none">None</option>
-                  <option value="playwright">Playwright</option>
-                  <option value="cypress">Cypress</option>
-                </select>
-              </label>
+              <StudioSelect<E2ETestFramework>
+                label="E2E Testing"
+                value={config.testing.e2e}
+                options={[
+                  { value: "none", label: "None" },
+                  { value: "playwright", label: "Playwright", hint: "Cross-browser E2E" },
+                  { value: "cypress", label: "Cypress", hint: "Interactive runner" },
+                ]}
+                onChange={(e2e) =>
+                  setConfig((c) => ({
+                    ...c,
+                    testing: { ...c.testing, e2e },
+                  }))
+                }
+              />
 
               <div className={`${styles.field} ${styles.fieldFull}`}>
                 <span className={styles.label}>Monitoring &amp; Developer Tools</span>
