@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .turbo/
+.vercel/
 .next/
 coverage/
 .env
@@ -11,3 +12,6 @@ coverage/
 Thumbs.db
 tmp/
 .tmp-verify/
+
+.vercel
+.env*

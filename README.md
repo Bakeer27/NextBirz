@@ -23,6 +23,14 @@
   Choose your architecture. Choose your stack. Preview every file live in your browser or CLI. Generate a consistent, security-hardened Next.js app — and keep extending it cleanly on Day 2 and beyond.
 </p>
 
+<p align="center">
+  <a href="https://nextbirz.vercel.app"><strong>Website</strong></a> ·
+  <a href="https://nextbirz.vercel.app/docs"><strong>Documentation</strong></a> ·
+  <a href="https://nextbirz.vercel.app/studio"><strong>Live Visual Studio</strong></a> ·
+  <a href="https://www.npmjs.com/org/nextbirz"><strong>npm Organization</strong></a> ·
+  <a href="https://github.com/Bakeer27/NextBirz/releases"><strong>Releases</strong></a>
+</p>
+
 ---
 
 ## Why NextBirz?
@@ -94,7 +102,7 @@ pnpm dev
 
 ## Visual Project Studio (`nextbirz ui`)
 
-Prefer a visual experience over terminal prompts? Launch **NextBirz Visual Studio** from any folder:
+Prefer a visual experience over terminal prompts? Try the live hosted studio directly in your browser at **[nextbirz.vercel.app/studio](https://nextbirz.vercel.app/studio)** (with live file preview and `.zip` download), or launch **NextBirz Visual Studio** locally from any folder:
 
 ```bash
 nextbirz ui --port 3333
@@ -104,7 +112,7 @@ Then open **`http://localhost:3333/studio`** to:
 - Start from curated **Starter Recipes** (*Minimal Next.js 16*, *SaaS Starter*, *Clean Enterprise*, *Modular Monolith*) or customize every technology individually.
 - See **real-time compatibility validation** before generating a single file.
 - Browse the **live generated file tree and inspect exact source code** as you toggle options.
-- Click **Generate Project to Folder** (locally, with conflict detection & overwrite confirmation) or **Download `.zip`** (also works when `apps/docs` is deployed publicly on Vercel).
+- Click **Generate Project to Folder** (locally, with conflict detection & overwrite confirmation) or **Download `.zip`** (also works in the hosted studio at [nextbirz.vercel.app/studio](https://nextbirz.vercel.app/studio)).
 
 ---
 
@@ -286,6 +294,8 @@ pnpm --filter @nextbirz/docs dev
 
 ## Community & Contributing
 
+- **Documentation**: [nextbirz.vercel.app/docs](https://nextbirz.vercel.app/docs)
+- **Live Visual Studio**: [nextbirz.vercel.app/studio](https://nextbirz.vercel.app/studio)
 - **Contributing Guide**: [CONTRIBUTING.md](./CONTRIBUTING.md)
 - **Code of Conduct**: [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
 - **Security Policy**: [SECURITY.md](./SECURITY.md)
