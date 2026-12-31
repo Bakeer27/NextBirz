@@ -183,6 +183,7 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
   );
   const [fileQuery, setFileQuery] = useState("");
   const [copiedCode, setCopiedCode] = useState(false);
+  const [wrapCode, setWrapCode] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
 
   // Local generation state
@@ -1108,30 +1109,38 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
                 </div>
                 <div className={styles.codePane}>
                   <div className={styles.codeBar}>
-                    <span>{activeFile?.path ?? ""}</span>
+                    <span className={styles.codePath} title={activeFile?.path ?? ""}>
+                      {activeFile?.path ?? ""}
+                    </span>
                     {activeFile && (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          await navigator.clipboard.writeText(activeFile.content);
-                          setCopiedCode(true);
-                          setTimeout(() => setCopiedCode(false), 1500);
-                        }}
-                        style={{
-                          background: "transparent",
-                          border: "1px solid #334155",
-                          color: "#cbd5e1",
-                          borderRadius: 6,
-                          padding: "0.15rem 0.45rem",
-                          fontSize: "0.68rem",
-                          cursor: "pointer",
-                        }}
-                      >
-                        {copiedCode ? "Copied" : "Copy"}
-                      </button>
+                      <div className={styles.codeActions}>
+                        <button
+                          type="button"
+                          className={`${styles.codeBarBtn} ${wrapCode ? styles.codeBarBtnActive : ""}`}
+                          onClick={() => setWrapCode((prev) => !prev)}
+                          title="Toggle line wrapping"
+                        >
+                          {wrapCode ? "Wrapped" : "Wrap"}
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.codeBarBtn}
+                          onClick={async () => {
+                            await navigator.clipboard.writeText(activeFile.content);
+                            setCopiedCode(true);
+                            setTimeout(() => setCopiedCode(false), 1500);
+                          }}
+                        >
+                          {copiedCode ? "Copied" : "Copy"}
+                        </button>
+                      </div>
                     )}
                   </div>
-                  <pre className={styles.codeScroll}>{activeFile?.content ?? ""}</pre>
+                  <pre
+                    className={`${styles.codeScroll} ${wrapCode ? styles.codeScrollWrap : ""}`}
+                  >
+                    <code>{activeFile?.content ?? ""}</code>
+                  </pre>
                 </div>
               </div>
             ) : (
