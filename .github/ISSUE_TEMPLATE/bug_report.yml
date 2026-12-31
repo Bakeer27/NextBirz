@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a bug in NextBirz CLI, generators, Visual Studio, or generated apps.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `npx create-nextbirz@latest my-app ...`
+        2. Run `...`
+        3. Observe error
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: nextbirz.config.ts / Environment
+      description: Paste your nextbirz.config.ts (remove secrets) and Node.js / OS / package manager versions.
+      render: ts

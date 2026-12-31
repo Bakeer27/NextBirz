@@ -349,7 +349,7 @@ export function StudioClient({ initialConfig, initialPreview }: StudioClientProp
               {preview.localMode ? "Local Mode (Direct Folder Write)" : "Web Studio (ZIP Export)"}
             </span>
             <a
-              href="/"
+              href="/docs"
               style={{ fontSize: "0.82rem", color: "var(--muted)", textDecoration: "none", fontWeight: 600 }}
             >
               Docs

@@ -46,11 +46,11 @@ export default function DocsHomePage() {
             <strong style={{ fontSize: "0.95rem", letterSpacing: "-0.01em" }}>NextBirz</strong>
           </div>
           <nav style={{ display: "flex", alignItems: "center", gap: "1.25rem", fontSize: "0.85rem", color: "var(--muted)" }}>
+            <a href="/docs" style={{ color: "inherit", textDecoration: "none", fontWeight: 600 }}>
+              Documentation
+            </a>
             <a href="/studio" style={{ color: "var(--fg)", textDecoration: "none", fontWeight: 700 }}>
               Visual Studio
-            </a>
-            <a href="#quickstart" style={{ color: "inherit", textDecoration: "none" }}>
-              Quickstart
             </a>
             <a href="#architectures" style={{ color: "inherit", textDecoration: "none" }}>
               Architectures
@@ -118,7 +118,7 @@ export default function DocsHomePage() {
               Open Visual Project Studio &rarr;
             </a>
             <a
-              href="#quickstart"
+              href="/docs"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -132,7 +132,7 @@ export default function DocsHomePage() {
                 fontSize: "0.92rem",
               }}
             >
-              CLI Quickstart
+              Read Documentation
             </a>
           </div>
         </section>

@@ -1,0 +1,77 @@
+name: Release Packages (Manual / OIDC Trusted Publishing)
+
+# Triggered only by explicit maintainer dispatch after bumping package versions.
+# Never auto-republishes v1.0.0 or runs on pull requests.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact semver version to validate and publish (e.g. 1.0.1)"
+        required: true
+        type: string
+      dry_run:
+        description: "Run all validations & dry-run pack without publishing to npm"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  release:
+    name: Validate & Publish NextBirz Packages
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+          cache: pnpm
+
+      - name: Validate version format & package consistency
+        run: |
+          TARGET="${{ inputs.version }}"
+          if ! echo "$TARGET" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "Invalid semver version: $TARGET"
+            exit 1
+          fi
+          for pkg in config architecture compatibility templates integrations core generators cli create-nextbirz; do
+            ACTUAL=$(node -p "require('./packages/$pkg/package.json').version")
+            if [ "$ACTUAL" != "$TARGET" ]; then
+              echo "Version mismatch in packages/$pkg: expected $TARGET, found $ACTUAL"
+              exit 1
+            fi
+          done
+
+      - name: Install, build, typecheck, test & audit
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r run build
+          pnpm -r run typecheck
+          pnpm test
+          pnpm audit --audit-level=high
+
+      - name: Pack all 9 packages in dependency order
+        run: |
+          mkdir -p /tmp/release-packs
+          for pkg in config architecture compatibility templates integrations core generators cli create-nextbirz; do
+            pnpm --dir "packages/$pkg" pack --pack-destination /tmp/release-packs
+          done
+
+      - name: Publish packages in dependency order (OIDC Provenance)
+        if: ${{ inputs.dry_run == false }}
+        run: |
+          ORDER="nextbirz-config nextbirz-architecture nextbirz-compatibility nextbirz-templates nextbirz-integrations nextbirz-core nextbirz-generators nextbirz create-nextbirz"
+          TARGET="${{ inputs.version }}"
+          for base in $ORDER; do
+            npm publish "/tmp/release-packs/${base}-${TARGET}.tgz" --access public --provenance
+          done

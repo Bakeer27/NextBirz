@@ -11,10 +11,12 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/create-nextbirz"><img src="https://img.shields.io/npm/v/create-nextbirz?label=create-nextbirz&color=0ea5e9" alt="create-nextbirz npm version" /></a>
   <a href="https://www.npmjs.com/package/nextbirz"><img src="https://img.shields.io/npm/v/nextbirz?label=nextbirz&color=6366f1" alt="nextbirz npm version" /></a>
+  <a href="https://www.npmjs.com/package/create-nextbirz"><img src="https://img.shields.io/npm/dm/create-nextbirz?label=downloads" alt="npm monthly downloads" /></a>
+  <a href="https://github.com/Bakeer27/NextBirz/actions/workflows/ci.yml"><img src="https://github.com/Bakeer27/NextBirz/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/Bakeer27/NextBirz/stargazers"><img src="https://img.shields.io/github/stars/Bakeer27/NextBirz?style=flat" alt="GitHub stars" /></a>
+  <a href="https://github.com/Bakeer27/NextBirz/issues"><img src="https://img.shields.io/github/issues/Bakeer27/NextBirz" alt="GitHub issues" /></a>
   <a href="https://github.com/Bakeer27/NextBirz/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Next.js-16%20%7C%2015-black?logo=next.js" alt="Next.js 16 and 15" />
-  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript Strict" />
-  <img src="https://img.shields.io/badge/Node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
 </p>
 
 <p align="center">
@@ -281,6 +283,14 @@ Start the local docs & Visual Studio app:
 pnpm --filter @nextbirz/docs dev
 # http://localhost:3001 and http://localhost:3001/studio
 ```
+
+## Community & Contributing
+
+- **Contributing Guide**: [CONTRIBUTING.md](./CONTRIBUTING.md)
+- **Code of Conduct**: [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- **Security Policy**: [SECURITY.md](./SECURITY.md)
+- **Support**: [SUPPORT.md](./SUPPORT.md)
+- **Issue Tracker**: [GitHub Issues](https://github.com/Bakeer27/NextBirz/issues)
 
 ## License
 

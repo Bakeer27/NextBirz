@@ -27,14 +27,62 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build all packages
+      - name: Build all packages & docs
         run: pnpm -r run build
 
-      - name: Typecheck all packages
+      - name: Typecheck all packages & docs
         run: pnpm -r run typecheck
 
-      - name: Run unit & security tests
+      - name: Run unit, integration & security tests
         run: pnpm test
+
+      - name: Verify publishable tarballs resolve workspace deps
+        run: |
+          mkdir -p /tmp/nextbirz-packs
+          for pkg in config architecture compatibility templates integrations core generators cli create-nextbirz; do
+            pnpm --dir "packages/$pkg" pack --pack-destination /tmp/nextbirz-packs
+          done
+          for tgz in /tmp/nextbirz-packs/*.tgz; do
+            if tar -xOf "$tgz" package/package.json | grep -q '"workspace:'; then
+              echo "Unresolved workspace protocol in $tgz"
+              exit 1
+            fi
+          done
+
+  generated-project-smoke:
+    name: Generated Project Smoke Test
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install & build framework
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r --filter "./packages/**" run build
+
+      - name: Scaffold, generate module & doctor check
+        run: |
+          node packages/create-nextbirz/dist/index.js /tmp/smoke-app --yes --skip-install
+          cd /tmp/smoke-app
+          node "$GITHUB_WORKSPACE/packages/cli/dist/bin.js" generate module users
+          node "$GITHUB_WORKSPACE/packages/cli/dist/bin.js" generate api users
+          node "$GITHUB_WORKSPACE/packages/cli/dist/bin.js" config validate
+          node "$GITHUB_WORKSPACE/packages/cli/dist/bin.js" doctor
+          pnpm install --ignore-workspace --allow-build=esbuild --allow-build=sharp --allow-build=@tailwindcss/oxide
+          pnpm run typecheck
+          pnpm run lint
+          pnpm run test
+          pnpm run build
 
   security-audit:
     name: Dependency Security Audit

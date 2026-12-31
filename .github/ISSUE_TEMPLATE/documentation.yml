@@ -1,0 +1,17 @@
+name: Documentation Improvement
+description: Suggest fixes or additions to README, package docs, or apps/docs.
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Document / Page
+      placeholder: "e.g., README.md, /docs#authentication, packages/core/README.md"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Improvement
+    validations:
+      required: true
