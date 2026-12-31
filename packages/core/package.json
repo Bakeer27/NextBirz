@@ -2,6 +2,23 @@
   "name": "@nextbirz/core",
   "version": "1.0.0",
   "description": "Core project orchestration, virtual file system, and project doctor for NextBirz",
+  "license": "MIT",
+  "homepage": "https://github.com/Bakeer27/NextBirz#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bakeer27/NextBirz.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/Bakeer27/NextBirz/issues"
+  },
+  "keywords": ["nextjs", "nextbirz", "scaffolding", "architecture", "cli", "typescript"],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -11,7 +28,7 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --clean",
     "typecheck": "tsc --noEmit",

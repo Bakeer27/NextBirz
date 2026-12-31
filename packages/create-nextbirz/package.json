@@ -2,12 +2,32 @@
   "name": "create-nextbirz",
   "version": "1.0.0",
   "description": "Scaffold a configurable, production-ready Next.js project with NextBirz",
+  "license": "MIT",
+  "homepage": "https://github.com/Bakeer27/NextBirz#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bakeer27/NextBirz.git",
+    "directory": "packages/create-nextbirz"
+  },
+  "bugs": {
+    "url": "https://github.com/Bakeer27/NextBirz/issues"
+  },
+  "keywords": ["create-nextbirz", "nextjs", "nextbirz", "scaffolding", "starter", "architecture", "typescript"],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "bin": {
     "create-nextbirz": "./dist/index.js"
   },
-  "files": ["dist"],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
     "build": "tsup src/index.ts --format esm --clean",
     "typecheck": "tsc --noEmit",
